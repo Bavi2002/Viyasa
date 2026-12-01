@@ -45,12 +45,13 @@ jobs:
 
       - name: Build signed release APKs
         env:
-          VERSION_CODE: ${{ 100 + github.run_number }}
-          VERSION_NAME: 1.0.${{ github.run_number }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: ./gradlew assembleRelease --no-daemon
+        run: |
+          export VERSION_CODE=$((100 + GITHUB_RUN_NUMBER))
+          export VERSION_NAME="1.0.${GITHUB_RUN_NUMBER}"
+          ./gradlew assembleRelease --no-daemon
 
       - name: Prepare release artifacts
         run: |
