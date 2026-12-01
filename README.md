@@ -13,14 +13,10 @@
 
 ## 📥 1-Click Download (GitHub Release)
 
-[![Download Viyasa APK](https://img.shields.io/badge/Download_APK-Viyasa_(Latest)-000000?style=for-the-badge&logo=android&logoColor=3DDC84)](https://github.com/Bavi2002/Viyasa/releases/latest/download/Viyasa-arm64.apk)
+[![Download Viyasa APK](https://img.shields.io/badge/Download_APK-Viyasa_(Latest)-000000?style=for-the-badge&logo=android&logoColor=3DDC84)](https://github.com/Bavi2002/Viyasa/releases/latest/download/Viyasa.apk)
 
-| Package Variant | Size | Best For | 1-Click Direct Download |
-|---|---|---|---|
-| **ARM64-v8a** | ~34 MB | **Recommended** for almost all modern Android phones | [⚡ **Download Viyasa-arm64.apk**](https://github.com/Bavi2002/Viyasa/releases/latest/download/Viyasa-arm64.apk) |
-| **Universal** | ~59 MB | Compatible with all device architectures & emulators | [📦 **Download Viyasa-universal.apk**](https://github.com/Bavi2002/Viyasa/releases/latest/download/Viyasa-universal.apk) |
-
-> Always points to the newest build automatically via **[GitHub Releases](https://github.com/Bavi2002/Viyasa/releases/latest)**.
+- **Direct Download:** [⚡ **Download Viyasa.apk**](https://github.com/Bavi2002/Viyasa/releases/latest/download/Viyasa.apk)
+- **Release Page:** [GitHub Releases](https://github.com/Bavi2002/Viyasa/releases/latest)
 
 ---
 

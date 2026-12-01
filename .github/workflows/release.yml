@@ -58,8 +58,7 @@ jobs:
       - name: Prepare release artifacts
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/app-arm64-v8a-release.apk dist/Viyasa-arm64.apk
-          cp app/build/outputs/apk/release/app-universal-release.apk dist/Viyasa-universal.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/Viyasa.apk
           ls -lh dist/
 
       - name: Update latest GitHub Release and remove older releases
@@ -74,15 +73,16 @@ jobs:
           git tag -f latest "$COMMIT_SHA"
           git push -f origin latest
 
-          {
-            echo "### Viyasa — Latest Release (v1.0.${GITHUB_RUN_NUMBER})"
-            echo ""
-            echo "- **ARM64 (Recommended — ~34 MB):** \`Viyasa-arm64.apk\`"
-            echo "- **Universal (All devices — ~59 MB):** \`Viyasa-universal.apk\`"
-            echo ""
-            echo "**Commit:** \`${COMMIT_SHA:0:7}\`"
-            git log -1 --pretty=%B
-          } > release_notes.md
+          cat <<EOF > release_notes.md
+          ### Viyasa — Private On-Device AI Writing Assistant
+
+          Download **\`Viyasa.apk\`** below to install on your Android phone (Android 14+ recommended).
+
+          - **Instant Rewrite:** Fix grammar and tone in any app directly from the text selection menu.
+          - **Offline Translation:** Translate across 9 languages completely offline.
+          - **Summarize & Continue Writing:** Condense text or extend drafts locally on-device.
+          - **100% Private:** Runs locally using Google LiteRT-LM — no cloud, no tracking, no subscriptions.
+          EOF
 
           # Remove any older releases so only the 'latest' release exists
           for tag in $(gh release list --json tagName -q '.[].tagName'); do
@@ -94,13 +94,13 @@ jobs:
 
           # Create or update the permanent 'latest' release
           if gh release view latest >/dev/null 2>&1; then
-            gh release upload latest dist/Viyasa-arm64.apk dist/Viyasa-universal.apk --clobber
+            gh release upload latest dist/Viyasa.apk --clobber
             gh release edit latest \
               --title "Viyasa (Latest)" \
               --notes-file release_notes.md \
               --latest
           else
-            gh release create latest dist/Viyasa-arm64.apk dist/Viyasa-universal.apk \
+            gh release create latest dist/Viyasa.apk \
               --title "Viyasa (Latest)" \
               --notes-file release_notes.md \
               --latest
