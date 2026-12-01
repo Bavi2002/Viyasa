@@ -1,6 +1,6 @@
 # Viyasa — On-Device AI Writing Assistant
 
-[![Release](https://img.shields.io/github/v/release/Bavi2002/Viyasa?style=flat&color=3399FF&label=Release)](https://github.com/Bavi2002/Viyasa/releases/latest)
+[![Latest Release](https://img.shields.io/github/v/release/Bavi2002/Viyasa?style=flat&color=3399FF&label=Download)](https://github.com/Bavi2002/Viyasa/releases/latest)
 [![Platform](https://img.shields.io/badge/Platform-Android_14%2F15-3DDC84?logo=android&logoColor=white)](https://developer.android.com/)
 [![Runtime](https://img.shields.io/badge/Runtime-Google_LiteRT--LM-blue?logo=google)](https://ai.google.dev/edge/litert)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25_Offline-000000)](https://github.com/Bavi2002/Viyasa)
@@ -11,31 +11,16 @@
 
 ---
 
-## 📥 Download & Installation
+## 📥 1-Click Download (GitHub Release)
 
-### Option 1: Automatic Updates via Obtainium (Recommended)
+[![Download Viyasa APK](https://img.shields.io/badge/Download_APK-Viyasa_(Latest)-000000?style=for-the-badge&logo=android&logoColor=3DDC84)](https://github.com/Bavi2002/Viyasa/releases/latest/download/Viyasa-arm64.apk)
 
-Get automatic updates whenever a new version is released without needing Google Play:
-
-1. Install **[Obtainium](https://github.com/ImranR98/Obtainium/releases/latest)** (an open-source app installer and updater).
-2. Click the button below to add Viyasa directly to Obtainium:
-
-[![Add to Obtainium](https://img.shields.io/badge/Obtainium-Add%20to%20App-4A90E2?style=for-the-badge&logo=android&logoColor=white)](https://apps.obtainium.imranr.dev/add?r=https://github.com/Bavi2002/Viyasa)
-
-> *Already have Obtainium installed? Tap directly:* **[👉 Add Viyasa to Obtainium](obtainium://app/https://github.com/Bavi2002/Viyasa)**
-
----
-
-### Option 2: Direct APK Download
-
-Download and install the signed APK directly on your Android phone:
-
-| Package Variant | Size | Best For | Direct Download Link |
+| Package Variant | Size | Best For | 1-Click Direct Download |
 |---|---|---|---|
-| **ARM64-v8a** | ~34 MB | **Recommended** for almost all modern Android phones | [⚡ **Download Viyasa-v1.0.0-arm64.apk**](https://github.com/Bavi2002/Viyasa/releases/download/v1.0.0/Viyasa-v1.0.0-arm64.apk) |
-| **Universal** | ~59 MB | Compatible with all device architectures & emulators | [📦 **Download Viyasa-v1.0.0-universal.apk**](https://github.com/Bavi2002/Viyasa/releases/download/v1.0.0/Viyasa-v1.0.0-universal.apk) |
+| **ARM64-v8a** | ~34 MB | **Recommended** for almost all modern Android phones | [⚡ **Download Viyasa-arm64.apk**](https://github.com/Bavi2002/Viyasa/releases/latest/download/Viyasa-arm64.apk) |
+| **Universal** | ~59 MB | Compatible with all device architectures & emulators | [📦 **Download Viyasa-universal.apk**](https://github.com/Bavi2002/Viyasa/releases/latest/download/Viyasa-universal.apk) |
 
-> 🏷️ Check the **[Releases Page](https://github.com/Bavi2002/Viyasa/releases)** for the complete changelog and older builds.
+> Always points to the newest build automatically via **[GitHub Releases](https://github.com/Bavi2002/Viyasa/releases/latest)**.
 
 ---
 

@@ -1,0 +1,108 @@
+name: Build & Publish Release
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build Signed APK & Update Release
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Restore release keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::error::Missing RELEASE_KEYSTORE_BASE64 repository secret. Run 'base64 -w 0 release.jks' locally and add it under Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          echo "$KEYSTORE_B64" | tr -d '[:space:]' | base64 --decode > release.jks
+
+      - name: Run unit tests
+        run: ./gradlew testReleaseUnitTest --no-daemon
+
+      - name: Build signed release APKs
+        env:
+          VERSION_CODE: ${{ 100 + github.run_number }}
+          VERSION_NAME: 1.0.${{ github.run_number }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Prepare release artifacts
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/app-arm64-v8a-release.apk dist/Viyasa-arm64.apk
+          cp app/build/outputs/apk/release/app-universal-release.apk dist/Viyasa-universal.apk
+          ls -lh dist/
+
+      - name: Update latest GitHub Release and remove older releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Move the permanent 'latest' tag to the current commit
+          git tag -f latest "$COMMIT_SHA"
+          git push -f origin latest
+
+          {
+            echo "### Viyasa — Latest Release (v1.0.${GITHUB_RUN_NUMBER})"
+            echo ""
+            echo "- **ARM64 (Recommended — ~34 MB):** \`Viyasa-arm64.apk\`"
+            echo "- **Universal (All devices — ~59 MB):** \`Viyasa-universal.apk\`"
+            echo ""
+            echo "**Commit:** \`${COMMIT_SHA:0:7}\`"
+            git log -1 --pretty=%B
+          } > release_notes.md
+
+          # Remove any older releases so only the 'latest' release exists
+          for tag in $(gh release list --json tagName -q '.[].tagName'); do
+            if [ "$tag" != "latest" ]; then
+              echo "Removing old release: $tag"
+              gh release delete "$tag" --yes --cleanup-tag || true
+            fi
+          done
+
+          # Create or update the permanent 'latest' release
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest dist/Viyasa-arm64.apk dist/Viyasa-universal.apk --clobber
+            gh release edit latest \
+              --title "Viyasa (Latest)" \
+              --notes-file release_notes.md \
+              --latest
+          else
+            gh release create latest dist/Viyasa-arm64.apk dist/Viyasa-universal.apk \
+              --title "Viyasa (Latest)" \
+              --notes-file release_notes.md \
+              --latest
+          fi
+
+      - name: Clean up sensitive files
+        if: always()
+        run: rm -f release.jks release_notes.md
